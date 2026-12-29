@@ -30,7 +30,7 @@ export class ValidationErrors implements Error {
 const validateItem = (schema: JSONSchema, data: any): true | ValidationError[] => {
   const errors: ValidationError[] = [];
 
-  if (typeof schema === "boolean") {
+  if (typeof schema === "boolean" || schema.type === "boolean") {
     const valid = BooleanValidator(schema, data);
     if (valid !== true) {
       errors.push(valid);

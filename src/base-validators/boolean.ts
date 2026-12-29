@@ -1,19 +1,26 @@
-import ValidationError from "../validation-error";
-import { JSONSchemaBoolean } from "@json-schema-tools/meta-schema";
+import { JSONSchema } from "@json-schema-tools/meta-schema";
 
 export class BooleanValidationError implements Error {
   public name = "BooleanValidationError";
   public message: string;
 
-  constructor() {
-    this.message = "always invalid";
+  constructor(reason?: string) {
+    this.message = reason || "always invalid";
   }
 }
 
 
-export default (schema: JSONSchemaBoolean, d: any): true | ValidationError => {
-  if (schema === false) {
-    return new BooleanValidationError();
+export default (schema: JSONSchema, d: any): true | BooleanValidationError => {
+  if (typeof schema === "boolean") {
+    if (schema === false) {
+      return new BooleanValidationError();
+    }
+
+    return true;
+  }
+
+  if (typeof d !== "boolean") {
+    return new BooleanValidationError("invalid data provided is not a valid boolean\nreason: not a boolean type");
   }
 
   return true;
